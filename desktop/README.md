@@ -38,7 +38,7 @@ Les fichiers remplacés sont sauvegardés avec un suffixe `.bak.DATE-HEURE-PID`.
 - Waybar : thème sombre lavande, liste des fenêtres propres à chaque écran, horloge, CPU, mémoire, réseau, volume, zone de notification et menu de session.
 - Fond voie lactée, affiché par swaybg et repris avec flou par hyprlock.
 - Hyprlock : déverrouillage avec le mot de passe Linux, via PAM.
-- Hypridle : verrouillage à **180 secondes**, extinction des écrans à **300 secondes**, rallumage à la reprise d'activité. Modifier `~/.config/hypr/hypridle.conf` pour changer les délais. Les applications qui inhibent l'inactivité peuvent retarder ces actions.
+- Hypridle : aucun verrouillage automatique pour inactivité. Verrouiller manuellement avec **Super + L** ou le menu Waybar ; les écrans s’éteignent après **300 secondes d’inactivité uniquement si hyprlock est actif**, même si Teams ou une autre application inhibe l’inactivité. Ils se rallument à la reprise d’activité. Le verrouillage avant mise en veille du PC est conservé. Modifier `~/.config/hypr/hypridle.conf` pour changer le délai.
 - Thunar, gestion des archives et des emplacements réseau ; PipeWire et contrôle du volume.
 - Grim/Slurp : captures PNG dans `~/Images/Captures`, également copiées dans le presse-papiers. Échap annule la sélection d'une zone.
 - SDDM : thème léger `paul-midnight`, en option.
@@ -91,7 +91,7 @@ Le panneau nécessite `python3-gi`, `gir1.2-gtk-3.0` et `gir1.2-gtklayershell-0.
 
 ## Réveil des écrans
 
-Le réveil DPMS est activé directement dans Hyprland pour le clavier et la souris, en plus des commandes `on-resume` des deux règles hypridle. Cela évite de dépendre uniquement du listener d’extinction, dont l’événement de reprise peut être manqué après une inhibition. Les délais de verrouillage et d’extinction restent à 3 et 5 minutes.
+Le réveil DPMS est activé directement dans Hyprland pour le clavier et la souris, en plus de la commande `on-resume` de la règle hypridle. L’extinction après 5 minutes d’inactivité est conditionnée à la présence de hyprlock et ignore les inhibitions applicatives (`ignore_inhibit = true`). La session ne se verrouille plus automatiquement pour inactivité.
 
 
 ## Enregistrement des réunions
@@ -282,7 +282,7 @@ hors du HOME et exécuté par Python en mode isolé. Il ne permet pas d'injecter
 caractères arbitraires. Cette installation système est distincte de
 `--configure-only`.
 
-Super + L, le menu Waybar et le verrouillage automatique passent par
+Super + L, le menu Waybar et le verrouillage avant mise en veille passent par
 `verrouiller-session` : Verr Num est désactivé avant hyprlock, puis réactivé après
 un déverrouillage réussi. Les actions de sortie de Waybar désactivent Verr Num
 avant de quitter/redémarrer/éteindre. Le service système le désactive aussi avant
