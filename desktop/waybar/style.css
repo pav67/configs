@@ -22,6 +22,15 @@ menu { background: #1e1e2e; color: #cdd6f4; border-radius: 10px; }
 
 /* Enregistrement des réunions */
 #custom-reunion { margin: 6px 0; padding: 0 12px; border-radius: 10px; background: #313244; color: #cba6f7; }
+#custom-reunion.idle {
+  min-width: 22px;
+  padding: 0 9px;
+  color: transparent;
+  background-image: url("reunion.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#custom-reunion.idle:hover { background-color: #45475a; }
 #custom-reunion.recording { background: #f38ba8; color: #181825; font-weight: bold; }
 #custom-reunion.transcribing { color: #f9e2af; }
 

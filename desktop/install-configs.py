@@ -34,7 +34,7 @@ for name in ('hyprland.conf', 'hyprlock.conf', 'hypridle.conf', 'hyprtoolkit.con
 use_paul_monitors = len(sys.argv) > 1 and sys.argv[1] == '1'
 copy('hypr/monitors-paul.conf' if use_paul_monitors else 'hypr/monitors.conf',
      '.config/hypr/monitors.conf', preserve=not use_paul_monitors)
-for name in ('config.jsonc', 'style.css', 'session-menu.xml', 'tomate-menu.xml',
+for name in ('config.jsonc', 'style.css', 'session-menu.xml', 'reunion.svg', 'tomate-menu.xml',
              'tomate.py', 'tomate.svg', 'tomate.wav'):
     copy('waybar/' + name, '.config/waybar/' + name, binary=name.endswith('.wav'))
 copy('fuzzel/fuzzel.ini', '.config/fuzzel/fuzzel.ini')
