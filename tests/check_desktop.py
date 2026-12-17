@@ -30,6 +30,20 @@ with tempfile.TemporaryDirectory(prefix='desktop-') as tmp:
     assert waybar['modules-left'] == ['wlr/taskbar']
     assert waybar['wlr/taskbar']['all-outputs'] is False
     assert 'custom/reunion' in waybar['modules-right']
+    assert 'custom/tomate' in waybar['modules-right']
+    timer = waybar['custom/tomate']
+    bar = home / '.config/waybar'
+    for name in ('tomate.py', 'tomate.svg', 'tomate.wav'):
+        assert (bar / name).read_bytes() == (root / 'desktop/waybar' / name).read_bytes()
+    assert timer['exec'] == f'python3 {bar}/tomate.py'
+    assert timer['on-click-right'] == timer['exec'] + ' 0'
+    assert Path(timer['menu-file']) == bar / 'tomate-menu.xml'
+    items = ET.parse(timer['menu-file']).findall('.//child/object')
+    durations = [5, 10, 15, 20, 25, 30, 45, 60]
+    assert [item.findtext('property') for item in items] == [f'{m} minutes' for m in durations]
+    for item, minutes in zip(items, durations):
+        assert timer['menu-actions'][item.get('id')] == f"{timer['exec']} {minutes}"
+
     assert (home / '.local/lib/reunion_audio.py').exists()
     assert (home / '.config/systemd/user/reunion-audio.service').exists()
     ET.parse(home / '.config/waybar/session-menu.xml')

@@ -24,3 +24,20 @@ menu { background: #1e1e2e; color: #cdd6f4; border-radius: 10px; }
 #custom-reunion { margin: 6px 0; padding: 0 12px; border-radius: 10px; background: #313244; color: #cba6f7; }
 #custom-reunion.recording { background: #f38ba8; color: #181825; font-weight: bold; }
 #custom-reunion.transcribing { color: #f9e2af; }
+
+#custom-tomate {
+  margin: 6px 0;
+  padding: 0 9px;
+  min-width: 22px;
+  border-radius: 10px;
+  background: #313244;
+  font-family: monospace;
+  font-weight: bold;
+  color: #ffaba5;
+}
+#custom-tomate.idle {
+  background-image: url("tomate.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#custom-tomate:hover { background-color: #45475a; }

@@ -13,6 +13,7 @@
     "clock"
   ],
   "modules-right": [
+    "custom/tomate",
     "custom/reunion",
     "cpu",
     "memory",
@@ -88,5 +89,23 @@
     "on-click": "@HOME@/.local/bin/reunion-audio toggle",
     "on-click-right": "@HOME@/.local/bin/reunion-audio menu",
     "escape": true
+  },
+  "custom/tomate": {
+    "exec": "python3 @HOME@/.config/waybar/tomate.py",
+    "return-type": "json",
+    "restart-interval": 2,
+    "menu": "on-click",
+    "menu-file": "@HOME@/.config/waybar/tomate-menu.xml",
+    "menu-actions": {
+      "m5": "python3 @HOME@/.config/waybar/tomate.py 5",
+      "m10": "python3 @HOME@/.config/waybar/tomate.py 10",
+      "m15": "python3 @HOME@/.config/waybar/tomate.py 15",
+      "m20": "python3 @HOME@/.config/waybar/tomate.py 20",
+      "m25": "python3 @HOME@/.config/waybar/tomate.py 25",
+      "m30": "python3 @HOME@/.config/waybar/tomate.py 30",
+      "m45": "python3 @HOME@/.config/waybar/tomate.py 45",
+      "m60": "python3 @HOME@/.config/waybar/tomate.py 60"
+    },
+    "on-click-right": "python3 @HOME@/.config/waybar/tomate.py 0"
   }
 }

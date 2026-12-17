@@ -81,6 +81,14 @@ python3 tests/check_desktop.py
 
 Le test installe les fichiers dans un HOME temporaire, vérifie les sauvegardes, les chemins, le clavier, la sélection des écrans et la liste de fenêtres Waybar. Il ne lance aucun service et n'installe aucun paquet. L'affichage a été utilisé sur Hyprland 0.55.2, Waybar 0.12 et Debian 13 ; l'installation complète sur un poste vierge reste à valider.
 
+## Minuteur de Waybar
+
+Cliquez sur la tomate pour lancer un décompte de 5, 10, 15, 20, 25, 30, 45 ou 60 minutes.
+Tous les écrans affichent le même temps restant au format `MM:SS`. Choisir une autre
+durée relance le décompte. Un clic droit l’annule. À zéro, deux notes graves de
+steel drum retentissent une seule fois, puis la tomate réapparaît.
+La sonnerie utilise `paplay` du paquet `pulseaudio-utils`.
+
 ## Presse-papiers
 
 Cliphist conserve jusqu’à 2 000 copies de texte et d’images ; Super + V ouvre un panneau GTK sombre, avec recherche et défilement de tout l’historique. La hauteur des lignes suit le contenu : texte sur une à quatre lignes, miniature PNG/JPEG jusqu’à 320 × 160 pixels. Le panneau réserve une surface allant jusqu’à 1 000 × 1 000 pixels, selon l’écran, pour afficher plusieurs éléments à la fois. Le service reprend automatiquement après une interruption de la session ; les captures sont aussi ajoutées directement à l’historique. Sélectionner un élément le remet dans le presse-papiers et le colle automatiquement dans la fenêtre d’origine (Ctrl + V, ou Ctrl + Maj + V dans Kitty). Le panneau s’ouvre sur l’écran de la fenêtre d’origine et lui rend le focus avant de coller ; si cette fenêtre n’est plus disponible, seul le presse-papiers est mis à jour. La sélection seule à la souris n’est pas surveillée. Le service ignore les contenus marqués confidentiels et les copies lorsque KeePassXC est la fenêtre active ; les applications ne marquant pas leurs secrets peuvent néanmoins les laisser dans cet historique local. `cliphist wipe` efface l’historique, mais conserve les favoris.

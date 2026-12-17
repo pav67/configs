@@ -1,0 +1,12 @@
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child><object class="GtkMenuItem" id="m5"><property name="label">5 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m10"><property name="label">10 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m15"><property name="label">15 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m20"><property name="label">20 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m25"><property name="label">25 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m30"><property name="label">30 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m45"><property name="label">45 minutes</property></object></child>
+    <child><object class="GtkMenuItem" id="m60"><property name="label">60 minutes</property></object></child>
+  </object>
+</interface>
